@@ -5,7 +5,7 @@
 # sbatch --mem=100G --time=04:00:00 07_func.sh
 
 ## Who is this?
-sub='sub-001'
+sub='sub-024'
 
 pdir='/project/3017081.01/'
 homedir=$pdir'required/'

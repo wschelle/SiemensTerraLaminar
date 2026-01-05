@@ -7,7 +7,7 @@
 ulimit -v unlimited
 
 ## Who is this?
-sub='sub-001'
+sub='sub-024'
 
 pdir='/project/3017081.01/'
 homedir=$pdir'required/'

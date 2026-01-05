@@ -4,12 +4,12 @@
 #qsub -l 'nodes=1:ppn=4,walltime=12:00:00,mem=32gb' 01_anat.sh
 #sbatch -N 1 -c 4 --ntasks-per-node=1 --mem=32G --time=12:00:00 01_anat.sh
 
-sub='sub-001' # subject number here. Assuming BIDS structure
-rdir='/project/3017081.01/' # Root of the project folder
-bidsdir=$rdir'bids7T/' # BIDS folder
+sub='sub-024'
+rdir='/project/3017081.01/'
+bidsdir=$rdir'bids7T/'
 subdir=$bidsdir$sub'/'
 derdir=$subdir'derivatives/'
-pipedir=$derdir'pipe/' # processed data are saved in .../derivatives/pipe/
+pipedir=$derdir'pipe/'
 
 export SUBJECTS_DIR=$derdir'fs'
 

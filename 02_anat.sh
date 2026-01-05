@@ -9,13 +9,13 @@ module load anaconda3
 module load afni
 
 ## Who is this?
-sub='sub-001'
+sub='sub-024'
+homedir='/home/memory/mauvmeg/'
+#homedir='/home/control/wousch/'
 
 pdir='/project/3017081.01/'
 rdir=$pdir'bids7T/'
 sdir=$rdir$sub'/'
-hdir=$rdir'required/'
-export PYTHONPATH="$PYTHONPATH:$hdir"
 
 adir=$sdir'derivatives/pipe/anat/'
 afile=$adir$sub'_T1w-UNI_MPRAGEised_biascorrected.nii.gz'
@@ -55,7 +55,7 @@ fi
 if ( [ ! -f $adir'segt1.nii' ] ); then
 
 source activate py311
-cd $hdir
+cd $homedir
 python3 -c'from Python.python_scripts.wauwterpreproc import atropos_seg; atropos_seg('"'"$an4dir"'"',gmin=4,gmax=7)'
 mv $an4dir'segt1.nii' $adir'segt1.nii'
 fi
@@ -68,7 +68,7 @@ c3=$adir$sub'_T1w-UNI_MPRAGEised_class3.nii.gz'
 out=$adir'segt1-class.nii.gz'
 
 source activate py311
-cd $hdir
+cd $homedir
 python3 -c'from Python.python_scripts.wauwterpreproc import MP2Rclass_seg; MP2Rclass_seg('"'"$c1"'"','"'"$c2"'"','"'"$c3"'"','"'"$out"'"')'
 fi
 
@@ -84,7 +84,7 @@ if ( [ ! -f $adir'segt1-fs.nii' ] ); then
 out=$adir'segt1-fs.nii.gz'
 
 source activate py311
-cd $hdir
+cd $homedir
 python3 -c'from Python.python_scripts.wauwterpreproc import fsribbon_seg; fsribbon_seg('"'"$fsr"'"','"'"$afile"'"','"'"$out"'"')'
 fi
 

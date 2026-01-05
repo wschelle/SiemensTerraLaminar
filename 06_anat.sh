@@ -13,7 +13,7 @@ ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=8  # controls multi-threading
 export ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS
 
 ## Who is this?
-sub='sub-001'
+sub='sub-024'
 
 pdir='/project/3017081.01/'
 homedir=$pdir'required/'
